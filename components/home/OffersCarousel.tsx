@@ -1,9 +1,18 @@
-import { View, Text, ScrollView, TouchableOpacity, Image } from "react-native";
+import {
+  View,
+  Text,
+  ScrollView,
+  TouchableOpacity,
+  Image,
+} from "react-native";
 
 import { LinearGradient } from "expo-linear-gradient";
 
 import { useState } from "react";
+
 import { MaterialIcons } from "@expo/vector-icons";
+
+import { offerImages } from "../../constants/images";
 
 export default function OffersCarousel({
   produtosFiltrados,
@@ -13,7 +22,9 @@ export default function OffersCarousel({
 
   function toggleFavorito(id) {
     if (favoritos.includes(id)) {
-      setFavoritos(favoritos.filter((item) => item !== id));
+      setFavoritos(
+        favoritos.filter((item) => item !== id)
+      );
     } else {
       setFavoritos([...favoritos, id]);
     }
@@ -57,7 +68,8 @@ export default function OffersCarousel({
         }}
       >
         {produtosFiltrados.map((produto) => {
-          const favorito = favoritos.includes(produto.id);
+          const favorito =
+            favoritos.includes(produto.id);
 
           return (
             <TouchableOpacity
@@ -86,7 +98,9 @@ export default function OffersCarousel({
               {/* FAVORITE */}
 
               <TouchableOpacity
-                onPress={() => toggleFavorito(produto.id)}
+                onPress={() =>
+                  toggleFavorito(produto.id)
+                }
                 style={{
                   position: "absolute",
 
@@ -101,7 +115,9 @@ export default function OffersCarousel({
                   style={{
                     fontSize: 18,
 
-                    color: favorito ? "#ff4d8d" : "#fff",
+                    color: favorito
+                      ? "#ff4d8d"
+                      : "#fff",
                   }}
                 >
                   {favorito ? "♥" : "♡"}
@@ -138,20 +154,18 @@ export default function OffersCarousel({
                     fontWeight: "bold",
                   }}
                 >
-                  {produto.id % 2 === 0
-                    ? "10% OFF"
-                    : produto.id % 3 === 0
-                      ? "20% OFF"
-                      : "15% OFF"}
+                  {produto.discount}% OFF
                 </Text>
               </View>
 
               {/* IMAGE */}
 
               <Image
-                source={{
-                  uri: produto.imageUrl,
-                }}
+                source={
+                  offerImages[
+                    produto.imageUrl
+                  ]
+                }
                 style={{
                   width: "100%",
 
@@ -194,55 +208,79 @@ export default function OffersCarousel({
                 {/* DELIVERY */}
 
                 <View
-  style={{
-    flexDirection: "row",
+                  style={{
+                    flexDirection: "row",
 
-    alignItems: "center",
+                    alignItems: "center",
 
-    marginTop: 4,
-  }}
->
-  <MaterialIcons
-    name="directions-car"
-    size={16}
-    color="#7e22ce"
-  />
+                    marginTop: 4,
+                  }}
+                >
+                  <MaterialIcons
+                    name="directions-car"
+                    size={16}
+                    color="#7e22ce"
+                  />
 
-  <Text
-    style={{
-      marginLeft: 4,
+                  <Text
+                    style={{
+                      marginLeft: 4,
 
-      color: "#7e22ce",
+                      color: "#7e22ce",
 
-      fontSize: 9,
+                      fontSize: 9,
 
-      fontWeight: "600",
-    }}
-  >
-    25-35 min
-  </Text>
-</View>
+                      fontWeight: "600",
+                    }}
+                  >
+                    {produto.deliveryTime}
+                  </Text>
+                </View>
 
                 {/* PRICE */}
 
-                <Text
+                <View
                   style={{
                     marginTop: 10,
-
-                    fontSize: 15,
-
-                    fontWeight: "bold",
-
-                    color: "#7e22ce",
                   }}
                 >
-                  R$ {produto.price.toFixed(2)}
-                </Text>
+                  <Text
+                    style={{
+                      fontSize: 15,
+
+                      fontWeight: "bold",
+
+                      color: "#7e22ce",
+                    }}
+                  >
+                    R$ {produto.price.toFixed(2)}
+                  </Text>
+
+                  <Text
+                    style={{
+                      fontSize: 11,
+
+                      color: "#999",
+
+                      textDecorationLine:
+                        "line-through",
+
+                      marginTop: 2,
+                    }}
+                  >
+                    R${" "}
+                    {produto.oldPrice.toFixed(
+                      2
+                    )}
+                  </Text>
+                </View>
 
                 {/* BUTTON */}
 
                 <TouchableOpacity
-                  onPress={() => adicionarCarrinho(produto)}
+                  onPress={() =>
+                    adicionarCarrinho(produto)
+                  }
                   activeOpacity={0.85}
                   style={{
                     marginTop: 12,
@@ -253,13 +291,18 @@ export default function OffersCarousel({
                   }}
                 >
                   <LinearGradient
-                    colors={["#f9a8d4", "#ec4899", "#9333ea"]}
+                    colors={[
+                      "#f9a8d4",
+                      "#ec4899",
+                      "#9333ea",
+                    ]}
                     start={{ x: 0, y: 0 }}
                     end={{ x: 1, y: 0 }}
                     style={{
                       height: 38,
 
-                      justifyContent: "center",
+                      justifyContent:
+                        "center",
 
                       alignItems: "center",
                     }}

@@ -1,8 +1,28 @@
-import { View, Text, ScrollView, TouchableOpacity, Image } from "react-native";
+import {
+  View,
+  Text,
+  ScrollView,
+  TouchableOpacity,
+  Image,
+} from "react-native";
 
-import { stores } from "../../data/stores";
+import { getStores } from "../../services/storeService";
+
+import { useEffect, useState } from "react";
 
 export default function TopRatedStores() {
+  const [stores, setStores] = useState([]);
+
+  useEffect(() => {
+    async function loadStores() {
+      const data = await getStores();
+
+      setStores(data);
+    }
+
+    loadStores();
+  }, []);
+
   return (
     <View
       style={{
@@ -28,7 +48,7 @@ export default function TopRatedStores() {
           paddingLeft: 22,
         }}
       >
-        {stores.map((store) => (
+        {stores.map((store: any) => (
           <TouchableOpacity
             key={store.id}
             activeOpacity={0.8}
@@ -41,7 +61,7 @@ export default function TopRatedStores() {
             }}
           >
             <Image
-              source={store.image}
+              source={require("../../assets/images/stores/doce-mimi.jpg")}
               style={{
                 width: "100%",
                 height: 100,
@@ -54,8 +74,9 @@ export default function TopRatedStores() {
               }}
             >
               <Text
+                numberOfLines={1}
                 style={{
-                  fontSize: 18,
+                  fontSize: 14,
                   fontWeight: "bold",
                   color: "#333",
                 }}

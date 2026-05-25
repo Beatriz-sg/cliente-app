@@ -6,16 +6,26 @@ import {
   Image,
 } from "react-native";
 
-import { stores } from "../../data/stores";
+import { getStores } from "../../services/storeService";
+
+import { useEffect, useState } from "react";
 
 import { MaterialIcons } from "@expo/vector-icons";
 
-import { useState } from "react";
-
 export default function NearbyStores() {
-  const [favoritos, setFavoritos] = useState<
-    number[]
-  >([]);
+  const [stores, setStores] = useState<any[]>([]);
+
+  const [favoritos, setFavoritos] = useState<number[]>([]);
+
+  useEffect(() => {
+    async function loadStores() {
+      const data = await getStores();
+
+      setStores(data);
+    }
+
+    loadStores();
+  }, []);
 
   function toggleFavorito(id: number) {
     if (favoritos.includes(id)) {
@@ -64,181 +74,175 @@ export default function NearbyStores() {
           paddingLeft: 18,
         }}
       >
-        {stores
-          .filter((store) => store.nearby)
-          .map((store) => {
-            const favorito =
-              favoritos.includes(store.id);
+        {stores.map((store: any) => {
+          const favorito =
+            favoritos.includes(store.id);
 
-            return (
-              <TouchableOpacity
-                key={store.id}
-                activeOpacity={0.9}
+          return (
+            <TouchableOpacity
+              key={store.id}
+              activeOpacity={0.9}
+              style={{
+                width: 210,
+
+                backgroundColor: "#fff",
+
+                borderRadius: 18,
+
+                marginRight: 14,
+
+                overflow: "hidden",
+
+                shadowColor: "#000",
+
+                shadowOpacity: 0.04,
+
+                shadowRadius: 6,
+
+                elevation: 2,
+              }}
+            >
+              {/* IMAGE */}
+
+              <View>
+                <Image
+                  source={require("../../assets/images/stores/doce-mimi.jpg")}
+                  style={{
+                    width: "100%",
+
+                    height: 110,
+                  }}
+                />
+
+                {/* FAVORITE */}
+
+                <TouchableOpacity
+                  onPress={() =>
+                    toggleFavorito(store.id)
+                  }
+                  style={{
+                    position: "absolute",
+
+                    top: 10,
+
+                    right: 10,
+
+                    backgroundColor:
+                      "rgba(255,255,255,0.95)",
+
+                    width: 34,
+
+                    height: 34,
+
+                    borderRadius: 999,
+
+                    justifyContent: "center",
+
+                    alignItems: "center",
+                  }}
+                >
+                  <MaterialIcons
+                    name={
+                      favorito
+                        ? "favorite"
+                        : "favorite-border"
+                    }
+                    size={20}
+                    color="#ff4d8d"
+                  />
+                </TouchableOpacity>
+              </View>
+
+              {/* INFO */}
+
+              <View
                 style={{
-                  width: 210,
-
-                  backgroundColor: "#fff",
-
-                  borderRadius: 18,
-
-                  marginRight: 14,
-
-                  overflow: "hidden",
-
-                  shadowColor: "#000",
-
-                  shadowOpacity: 0.04,
-
-                  shadowRadius: 6,
-
-                  elevation: 2,
+                  padding: 12,
                 }}
               >
-                {/* IMAGE */}
+                <Text
+                  numberOfLines={1}
+                  style={{
+                    fontSize: 15,
 
-                <View>
-                  <Image
-                    source={store.image}
-                    style={{
-                      width: "100%",
+                    fontWeight: "bold",
 
-                      height: 110,
-                    }}
-                  />
+                    color: "#333",
+                  }}
+                >
+                  {store.name}
+                </Text>
 
-                  {/* FAVORITE */}
+                <Text
+                  style={{
+                    marginTop: 4,
 
-                  <TouchableOpacity
-                    onPress={() =>
-                      toggleFavorito(store.id)
-                    }
-                    style={{
-                      position: "absolute",
+                    color: "#22c55e",
 
-                      top: 10,
+                    fontSize: 11,
 
-                      right: 10,
-
-                      backgroundColor:
-                        "rgba(255,255,255,0.95)",
-
-                      width: 34,
-
-                      height: 34,
-
-                      borderRadius: 999,
-
-                      justifyContent: "center",
-
-                      alignItems: "center",
-                    }}
-                  >
-                    <MaterialIcons
-                      name={
-                        favorito
-                          ? "favorite"
-                          : "favorite-border"
-                      }
-                      size={20}
-                      color="#ff4d8d"
-                    />
-                  </TouchableOpacity>
-                </View>
-
-                {/* INFO */}
+                    fontWeight: "bold",
+                  }}
+                >
+                  ● Aberta
+                </Text>
 
                 <View
                   style={{
-                    padding: 12,
+                    flexDirection: "row",
+
+                    justifyContent:
+                      "space-between",
+
+                    alignItems: "center",
+
+                    marginTop: 10,
                   }}
                 >
                   <Text
-                    numberOfLines={1}
                     style={{
-                      fontSize: 15,
+                      color: "#ffb800",
 
-                      fontWeight: "bold",
-
-                      color: "#333",
-                    }}
-                  >
-                    {store.name}
-                  </Text>
-
-                  {/* STATUS */}
-
-                  <Text
-                    style={{
-                      marginTop: 4,
-
-                      color: "#22c55e",
-
-                      fontSize: 11,
+                      fontSize: 12,
 
                       fontWeight: "bold",
                     }}
                   >
-                    ● Aberta
+                    ⭐ {store.rating}
                   </Text>
-
-                  {/* FOOTER */}
 
                   <View
                     style={{
                       flexDirection: "row",
 
-                      justifyContent:
-                        "space-between",
-
                       alignItems: "center",
-
-                      marginTop: 10,
                     }}
                   >
+                    <MaterialIcons
+                      name="directions-car"
+                      size={15}
+                      color="#7e22ce"
+                    />
+
                     <Text
                       style={{
-                        color: "#ffb800",
+                        marginLeft: 4,
 
-                        fontSize: 12,
+                        color: "#7e22ce",
 
-                        fontWeight: "bold",
+                        fontSize: 10,
+
+                        fontWeight: "600",
                       }}
                     >
-                      ⭐ {store.rating}
+                      {store.deliveryTime}
                     </Text>
-
-                    <View
-                      style={{
-                        flexDirection: "row",
-
-                        alignItems: "center",
-                      }}
-                    >
-                      <MaterialIcons
-                        name="directions-car"
-                        size={15}
-                        color="#7e22ce"
-                      />
-
-                      <Text
-                        style={{
-                          marginLeft: 4,
-
-                          color: "#7e22ce",
-
-                          fontSize: 10,
-
-                          fontWeight: "600",
-                        }}
-                      >
-                        {store.deliveryTime}
-                      </Text>
-                    </View>
                   </View>
                 </View>
-              </TouchableOpacity>
-            );
-          })}
+              </View>
+            </TouchableOpacity>
+          );
+        })}
       </ScrollView>
     </View>
   );

@@ -3,7 +3,7 @@ import Categories from "../../components/home/Categories";
 import OffersCarousel from "../../components/home/OffersCarousel";
 import AllStores from "../../components/home/AllStores";
 import BottomTabs from "../../components/home/BottomTabs";
-import { offers } from "../../data/offers";
+import { getOffers } from "../../services/offerService";
 import { Offer } from "../../types/Offer";
 import { categories } from "../../data/categories";
 import TopRatedStores from "../../components/home/TopRatedStores";
@@ -11,8 +11,7 @@ import NearbyStores from "../../components/home/NearbyStores";
 
 import { View, TextInput, ScrollView } from "react-native";
 
-import { useState, useRef } from "react";
-
+import { useState, useRef, useEffect } from "react";
 import { LinearGradient } from "expo-linear-gradient";
 
 import { MaterialIcons } from "@expo/vector-icons";
@@ -28,8 +27,18 @@ export default function HomeScreen() {
 
   const scrollRef = useRef(null);
 
-  // CATEGORIES
+  useEffect(() => {
+  async function loadOffers() {
+    const data = await getOffers();
 
+    setOffers(data);
+  }
+
+  loadOffers();
+}, []);
+
+  // CATEGORIES
+  const [offers, setOffers] = useState<any[]>([]);
   // FILTER OFFERS
 
   const filteredOffers = offers.filter((offer: Offer) => {
@@ -126,7 +135,7 @@ export default function HomeScreen() {
 
         <TopRatedStores />
 
-         {/* CATEGORIES */}
+        {/* CATEGORIES */}
 
         <Categories
           categorias={categories}
