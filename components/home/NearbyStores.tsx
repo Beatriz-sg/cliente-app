@@ -6,7 +6,7 @@ import {
   Image,
 } from "react-native";
 
-import { getStores } from "../../services/storeService";
+import StoreService from "../../services/storeService";
 
 import { useEffect, useState } from "react";
 
@@ -19,7 +19,7 @@ export default function NearbyStores() {
 
   useEffect(() => {
     async function loadStores() {
-      const data = await getStores();
+      const data = await StoreService.getStores();
 
       setStores(data);
     }

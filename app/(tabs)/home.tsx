@@ -3,7 +3,7 @@ import Categories from "../../components/home/Categories";
 import OffersCarousel from "../../components/home/OffersCarousel";
 import AllStores from "../../components/home/AllStores";
 import BottomTabs from "../../components/home/BottomTabs";
-import { getOffers } from "../../services/offerService";
+import OfferService from "../../services/offerService";
 import { Offer } from "../../types/Offer";
 import { categories } from "../../data/categories";
 import TopRatedStores from "../../components/home/TopRatedStores";
@@ -28,14 +28,14 @@ export default function HomeScreen() {
   const scrollRef = useRef(null);
 
   useEffect(() => {
-  async function loadOffers() {
-    const data = await getOffers();
+    async function loadOffers() {
+      const data = await OfferService.getOffers();
 
-    setOffers(data);
-  }
+      setOffers(data);
+    }
 
-  loadOffers();
-}, []);
+    loadOffers();
+  }, []);
 
   // CATEGORIES
   const [offers, setOffers] = useState<any[]>([]);

@@ -1,12 +1,7 @@
-import {
-  View,
-  Text,
-  ScrollView,
-  TouchableOpacity,
-  Image,
-} from "react-native";
+import { Image, ScrollView, Text, TouchableOpacity, View } from "react-native";
 
-import { getStores } from "../../services/storeService";
+import { storeImages } from "../../constants/images";
+import StoreService from "../../services/storeService";
 
 import { useEffect, useState } from "react";
 
@@ -15,7 +10,7 @@ export default function TopRatedStores() {
 
   useEffect(() => {
     async function loadStores() {
-      const data = await getStores();
+      const data = await StoreService.getStores();
 
       setStores(data);
     }
@@ -61,7 +56,7 @@ export default function TopRatedStores() {
             }}
           >
             <Image
-              source={require("../../assets/images/stores/doce-mimi.jpg")}
+              source={storeImages[store.imageUrl]}
               style={{
                 width: "100%",
                 height: 100,

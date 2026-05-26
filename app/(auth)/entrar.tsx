@@ -9,21 +9,38 @@ import {
 
 import { LinearGradient } from "expo-linear-gradient";
 
-import { MaterialIcons } from "@expo/vector-icons";
-
 import { router } from "expo-router";
 
+import { useState } from "react";
+
+import { useAuth } from "../../context/AuthContext";
+
 export default function EntrarScreen() {
+  const { login, loading } = useAuth();
+
+  const [email, setEmail] =
+    useState("");
+
+  const [senha, setSenha] =
+    useState("");
+
+  async function handleLogin() {
+    try {
+      await login(email, senha);
+
+      router.replace("/(tabs)/home");
+    } catch (error) {
+      alert("Erro ao fazer login");
+    }
+  }
 
   return (
-
     <LinearGradient
       colors={["#f8edf7", "#f2dcff"]}
       style={{
         flex: 1,
       }}
     >
-
       <ScrollView
         showsVerticalScrollIndicator={false}
         contentContainerStyle={{
@@ -33,7 +50,6 @@ export default function EntrarScreen() {
           paddingBottom: 40,
         }}
       >
-
         {/* LOGO */}
 
         <View
@@ -47,7 +63,6 @@ export default function EntrarScreen() {
             zIndex: 10,
           }}
         >
-
           <Image
             source={require("../../assets/images/logo.png")}
             style={{
@@ -63,7 +78,6 @@ export default function EntrarScreen() {
               elevation: 10,
             }}
           />
-
         </View>
 
         {/* CARD */}
@@ -87,7 +101,6 @@ export default function EntrarScreen() {
             elevation: 12,
           }}
         >
-
           {/* TÍTULO */}
 
           <Text
@@ -138,6 +151,8 @@ export default function EntrarScreen() {
           </Text>
 
           <TextInput
+            value={email}
+            onChangeText={setEmail}
             placeholder="Digite seu e-mail"
             placeholderTextColor="#aaa"
             keyboardType="email-address"
@@ -174,6 +189,8 @@ export default function EntrarScreen() {
           </Text>
 
           <TextInput
+            value={senha}
+            onChangeText={setSenha}
             placeholder="Digite sua senha"
             placeholderTextColor="#aaa"
             secureTextEntry
@@ -197,11 +214,13 @@ export default function EntrarScreen() {
           {/* ESQUECI SENHA */}
 
           <TouchableOpacity
-            onPress={() => router.push("/recuperar-senha")}
-
+            onPress={() =>
+              router.push(
+                "/recuperar-senha"
+              )
+            }
             activeOpacity={0.8}
           >
-
             <Text
               style={{
                 textAlign: "right",
@@ -215,22 +234,24 @@ export default function EntrarScreen() {
             >
               Esqueceu a senha?
             </Text>
-
           </TouchableOpacity>
 
           {/* BOTÃO */}
 
           <TouchableOpacity
-            onPress={() => router.push("/(tabs)/home")}
+            onPress={handleLogin}
             activeOpacity={0.8}
             style={{
               borderRadius: 18,
               overflow: "hidden",
             }}
           >
-
             <LinearGradient
-              colors={["#ff69b4", "#a855f7"]}
+              colors={[
+                "#f9a8d4",
+                "#ec4899",
+                "#9333ea",
+              ]}
               start={{ x: 0, y: 0 }}
               end={{ x: 1, y: 0 }}
               style={{
@@ -239,7 +260,6 @@ export default function EntrarScreen() {
                 alignItems: "center",
               }}
             >
-
               <Text
                 style={{
                   color: "#fff",
@@ -249,11 +269,11 @@ export default function EntrarScreen() {
                   fontSize: 17,
                 }}
               >
-                Entrar
+                {loading
+                  ? "Entrando..."
+                  : "Entrar"}
               </Text>
-
             </LinearGradient>
-
           </TouchableOpacity>
 
           {/* VOLTAR */}
@@ -262,7 +282,6 @@ export default function EntrarScreen() {
             onPress={() => router.back()}
             activeOpacity={0.8}
           >
-
             <Text
               style={{
                 textAlign: "center",
@@ -276,13 +295,9 @@ export default function EntrarScreen() {
             >
               Voltar
             </Text>
-
           </TouchableOpacity>
-
         </View>
-
       </ScrollView>
-
     </LinearGradient>
   );
 }
